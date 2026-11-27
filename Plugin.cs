@@ -11,9 +11,9 @@ namespace ETKMediaInfoBridge
         private static readonly object DependencyLock = new object();
         private static Assembly harmonyAssembly;
 
-        public override string Name => "ETK MediaInfo Bridge";
+        public override string Name => "embytool Bridge";
 
-        public override string Description => "从 ETK 恢复 Emby 的元数据、图片、媒体流和章节。";
+        public override string Description => "从 embytool 恢复 Emby 的元数据、图片、媒体流和章节。";
 
         public override Guid Id => new Guid("27f69312-8cb8-4b59-88d1-4077fc8c86d4");
 

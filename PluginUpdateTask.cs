@@ -33,13 +33,13 @@ namespace ETKMediaInfoBridge
             this.logger = logger;
         }
 
-        public string Name => "更新 ETK MediaInfo Bridge";
+        public string Name => "更新 embytool Bridge";
 
         public string Key => "ETKMediaInfoBridgeUpdate";
 
-        public string Description => "通过 ETK 代理下载并安装最新版插件，更新完成后需重启 Emby。";
+        public string Description => "通过 embytool 代理下载并安装最新版插件，更新完成后需重启 Emby。";
 
-        public string Category => "ETK MediaInfo Bridge";
+        public string Category => "embytool Bridge";
 
         public bool IsHidden => false;
 
@@ -75,13 +75,13 @@ namespace ETKMediaInfoBridge
             try
             {
                 this.logger.Info(
-                    "Checking ETK MediaInfo Bridge update. Current version: {0}",
+                    "Checking embytool Bridge update. Current version: {0}",
                     currentVersion);
                 EtkMetadataClient.LoadEtkOrigin(this.applicationPaths.PluginConfigurationsPath);
                 var etkOrigin = EtkMetadataClient.GetEtkOrigin(this.libraryManager);
                 if (string.IsNullOrWhiteSpace(etkOrigin))
                 {
-                    throw new InvalidOperationException("无法确定 ETK 服务地址，不能通过 ETK 代理更新插件。");
+                    throw new InvalidOperationException("无法确定 embytool 服务地址，不能通过 embytool 代理更新插件。");
                 }
                 var updateUrl = etkOrigin.TrimEnd('/') + "/api/emby/plugin-update";
 
@@ -103,14 +103,14 @@ namespace ETKMediaInfoBridge
                     StringComparison.Ordinal))
                 {
                     throw new InvalidDataException(
-                        "下载文件不是 ETK MediaInfo Bridge 插件: " + downloadedAssembly.Name);
+                        "下载文件不是 embytool Bridge 插件: " + downloadedAssembly.Name);
                 }
 
                 var downloadedVersion = downloadedAssembly.Version;
                 if (downloadedVersion == null || downloadedVersion <= currentVersion)
                 {
                     this.logger.Info(
-                        "ETK MediaInfo Bridge is already up to date. Current: {0}, latest: {1}",
+                        "embytool Bridge is already up to date. Current: {0}, latest: {1}",
                         currentVersion,
                         downloadedVersion);
                     progress.Report(100);
@@ -122,7 +122,7 @@ namespace ETKMediaInfoBridge
                 this.applicationHost.NotifyPendingRestart();
                 progress.Report(100);
                 this.logger.Info(
-                    "ETK MediaInfo Bridge updated from {0} to {1}. Restart Emby to apply the update.",
+                    "embytool Bridge updated from {0} to {1}. Restart Emby to apply the update.",
                     currentVersion,
                     downloadedVersion);
             }
